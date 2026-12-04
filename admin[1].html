@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101112">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Store Admin — Clash Store</title>
+  <link rel="icon" type="image/jpeg" href="assets/clash-store-logo.jpg">
+  <style>
+    :root{color-scheme:dark;--bg:#101112;--panel:#191a1b;--line:#353738;--text:#f2f2f0;--muted:#a5a7a8;--silver:#d9dada;--green:#25d366;--red:#ff8c8c;--sans:Inter,Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}.wrap{width:min(1040px,calc(100% - 40px));margin:auto}header{height:68px;border-bottom:1px solid #292b2c;display:flex;align-items:center}.head{display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:700;letter-spacing:-.04em}.brand img{width:42px;height:42px;object-fit:cover;border:1px solid #555}.brand small{display:block;color:var(--muted);font-size:8px;letter-spacing:.16em;font-weight:500;margin-top:3px}.back{font-size:11px;color:#bbb}.back:hover{color:#fff}.page{padding:42px 0 70px}.kicker{font:9px ui-monospace,monospace;color:#9c9e9f;text-transform:uppercase;letter-spacing:.18em}.title-row{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:8px 0 23px}.title-row h1{font-size:34px;letter-spacing:-.065em;font-weight:570;margin:0}.muted{color:var(--muted);font-size:11px;line-height:1.7}.card{border:1px solid var(--line);background:var(--panel);padding:22px}.login-card{max-width:420px}.login-card h2{font-size:19px;letter-spacing:-.04em;margin:0 0 7px}.login-card>p{margin:0 0 21px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:15px}.field label,.check-label{font-size:10px;color:#c5c6c6}.field input,.field select,.field textarea{width:100%;border:1px solid #444748;background:#111213;color:#f2f2f0;padding:11px 12px;font:12px var(--sans);outline:none;border-radius:0}.field input:focus,.field select:focus,.field textarea:focus{border-color:#c0c2c2}.field textarea{min-height:85px;resize:vertical;line-height:1.5}.hint{font-size:9px;color:#858889;line-height:1.5}.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:39px;padding:0 15px;border:1px solid var(--silver);background:var(--silver);color:#121314;font:650 10px var(--sans);cursor:pointer}.button:hover{background:#fff}.button:disabled{opacity:.5;cursor:wait}.button-quiet{background:transparent;color:var(--text);border-color:#505253}.button-danger{background:transparent;color:#ffaaaa;border-color:#794444}.message{min-height:18px;margin:10px 0 0;font-size:10px;color:#bfc1c1;line-height:1.5}.message.error{color:var(--red)}.message.success{color:#a7e7b9}.config-note{max-width:650px;border:1px solid #696146;background:#242117;padding:17px;margin-bottom:20px;font-size:11px;line-height:1.7;color:#ddd7c1}.config-note a{color:#f0e1ae;text-decoration:underline}.admin-grid{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:18px;align-items:start}.form-card h2,.list-card h2{font-size:16px;letter-spacing:-.035em;margin:0 0 17px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.check-row{display:flex;gap:20px;flex-wrap:wrap;margin:5px 0 18px}.check-label{display:flex;align-items:center;gap:8px}.check-label input{accent-color:#d9dada}.form-actions{display:flex;gap:9px;flex-wrap:wrap}.list-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.count{font:9px ui-monospace,monospace;color:#a1a3a4}.product-list{display:flex;flex-direction:column;gap:8px}.product{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:11px;padding:10px;border:1px solid #303233;background:#141516}.thumb{width:48px;height:48px;object-fit:cover;background:#242627;border:1px solid #383a3b}.product-name{font-size:11px;font-weight:650;line-height:1.4}.product-sub{font-size:9px;color:#9b9d9e;margin-top:4px}.product-controls{display:flex;gap:6px}.small-button{background:transparent;border:1px solid #4a4c4d;padding:7px 9px;font:9px var(--sans);color:#ddd;cursor:pointer}.small-button:hover{border-color:#b8baba}.empty{border:1px dashed #444748;padding:25px 15px;text-align:center;color:#a1a3a4;font-size:10px;line-height:1.7}.signed-in{font-size:9px;color:#a6a8a9;margin-right:10px}.hidden{display:none!important}.safe-note{border-top:1px solid #303233;margin-top:20px;padding-top:14px;color:#929495;font-size:9px;line-height:1.6}
+    @media(max-width:760px){.admin-grid{grid-template-columns:1fr}.title-row{align-items:start;flex-direction:column}.page{padding-top:31px}}
+    @media(max-width:480px){.wrap{width:calc(100% - 28px)}.card{padding:17px}.title-row h1{font-size:30px}.product{grid-template-columns:42px 1fr}.thumb{width:42px;height:42px}.product-controls{grid-column:2;justify-content:flex-start}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.signed-in{display:none}}
+  </style>
+</head>
+<body>
+  <header><div class="head wrap"><a class="brand" href="index.html"><img src="assets/clash-store-logo.jpg" alt=""><span>CLASH STORE<small>STORE ADMIN</small></span></a><a class="back" href="index.html">← Back to storefront</a></div></header>
+  <main class="page wrap">
+    <span class="kicker">Clash Store · Private workspace</span>
+    <div class="title-row"><div><h1>Product manager</h1><p class="muted">Add a product once; it appears in the storefront catalogue.</p></div><div id="session-tools" class="hidden"><span class="signed-in" id="signed-in-as"></span><button id="logout" class="button button-quiet" type="button">Sign out</button></div></div>
+    <div id="setup-note" class="config-note hidden">Connect your Supabase project first. Set the project URL and <b>publishable</b> key in <code>assets/supabase-config.js</code>, then run <a href="supabase-setup.sql" download>supabase-setup.sql</a> in the Supabase SQL Editor. Do not put a secret or service-role key in this website.</div>
+    <section id="login-panel" class="card login-card hidden"><h2>Sign in</h2><p class="muted">Use the admin login created in your Supabase project.</p><form id="login-form"><div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div><button id="login-button" class="button" type="submit">Sign in to manage products <span aria-hidden="true">→</span></button><p id="login-message" class="message" role="status"></p></form><p class="safe-note">Only an account added to Clash Store’s admin list can change products. There is no public sign-up on this page.</p></section>
+    <section id="dashboard" class="admin-grid hidden" aria-label="Product manager">
+      <div class="card form-card"><h2 id="form-title">Add a product</h2><form id="product-form"><input type="hidden" id="product-id"><div class="form-grid">
+        <div class="field full"><label for="product-name">Product name</label><input id="product-name" maxlength="120" required placeholder="e.g. Classic steel watch"></div>
+        <div class="field"><label for="product-category">Category</label><select id="product-category" required><option value="watches">Watches</option><option value="shoes">Shoes</option><option value="earbuds">Earbuds</option></select></div>
+        <div class="field"><label for="product-price">Price (₹)</label><input id="product-price" type="number" min="0" step="1" required placeholder="999"></div>
+        <div class="field"><label for="product-old-price">Original price (optional)</label><input id="product-old-price" type="number" min="0" step="1" placeholder="1499"></div>
+        <div class="field"><label for="product-image">Product image URL</label><input id="product-image" type="url" placeholder="https://…"><span class="hint">Use a public image link. Image upload can be added later.</span></div>
+        <div class="field full"><label for="product-description">Description</label><textarea id="product-description" maxlength="1000" placeholder="Accurate product details"></textarea></div>
+        <div class="field"><label for="product-sizes">Sizes (comma-separated)</label><input id="product-sizes" placeholder="7, 8, 9"></div>
+        <div class="field"><label for="product-variants">Other options (comma-separated)</label><input id="product-variants" placeholder="Black, Silver"></div>
+      </div><div class="check-row"><label class="check-label"><input id="product-available" type="checkbox" checked> Available</label><label class="check-label"><input id="product-featured" type="checkbox"> Featured</label></div><div class="form-actions"><button id="save-product" class="button" type="submit">Add product</button><button id="cancel-edit" class="button button-quiet hidden" type="button">Cancel edit</button></div><p id="form-message" class="message" role="status"></p></form></div>
+      <div class="card list-card"><div class="list-top"><h2>Products</h2><span id="product-count" class="count">0 ITEMS</span></div><div id="product-list" class="product-list"><div class="empty">Loading products…</div></div><p id="list-message" class="message" role="status"></p></div>
+    </section>
+  </main>
+  <script src="assets/supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const config=window.CLASH_STORE_SUPABASE||{};
+    const configured=Boolean(config.url&&config.publishableKey&&config.url.startsWith("https://")&&!config.publishableKey.includes("REPLACE_ME"));
+    const client=configured&&window.supabase?.createClient?window.supabase.createClient(config.url,config.publishableKey):null;
+    const $=selector=>document.querySelector(selector);
+    const loginPanel=$("#login-panel"),dashboard=$("#dashboard"),setupNote=$("#setup-note"),loginMessage=$("#login-message"),formMessage=$("#form-message"),listMessage=$("#list-message");
+    let products=[];
+    const priceFormat=new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0});
+    function escapeHtml(value=""){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
+    function showMessage(element,text,type=""){element.textContent=text;element.className=`message ${type}`}
+    function resetForm(){
+      $("#product-form").reset();$("#product-id").value="";$("#product-available").checked=true;
+      $("#form-title").textContent="Add a product";$("#save-product").textContent="Add product";$("#cancel-edit").classList.add("hidden");showMessage(formMessage,"");
+    }
+    function renderList(){
+      $("#product-count").textContent=`${products.length} ${products.length===1?"ITEM":"ITEMS"}`;
+      if(!products.length){$("#product-list").innerHTML='<div class="empty">No products yet. Add your first product using the form.</div>';return;}
+      $("#product-list").innerHTML=products.map(product=>{
+        const image=product.images?.[0]?`<img class="thumb" src="${escapeHtml(product.images[0])}" alt="" loading="lazy">`:'<span class="thumb" aria-hidden="true"></span>';
+        return `<article class="product">${image}<div><div class="product-name">${escapeHtml(product.name)}</div><div class="product-sub">${escapeHtml(product.category)} · ${priceFormat.format(product.price)} · ${product.available?"Available":"Unavailable"}</div></div><div class="product-controls"><button class="small-button" type="button" data-edit="${escapeHtml(product.id)}">Edit</button><button class="small-button" type="button" data-delete="${escapeHtml(product.id)}">Delete</button></div></article>`;
+      }).join("");
+    }
+    async function checkAdmin(user){
+      const {data,error}=await client.from("store_admins").select("user_id").eq("user_id",user.id).maybeSingle();
+      if(error)throw error;
+      if(!data)throw new Error("This login is not on the store admin list yet. Add its user ID to public.store_admins in Supabase.");
+    }
+    async function showSession(session){
+      loginMessage.textContent="";
+      if(!session){$("#session-tools").classList.add("hidden");dashboard.classList.add("hidden");loginPanel.classList.remove("hidden");return;}
+      try{
+        await checkAdmin(session.user);
+        loginPanel.classList.add("hidden");dashboard.classList.remove("hidden");$("#session-tools").classList.remove("hidden");$("#signed-in-as").textContent=session.user.email||"Signed in";
+        await loadProducts();
+      }catch(error){
+        showMessage(loginMessage,error.message||"Could not verify admin access.","error");
+        loginPanel.classList.remove("hidden");dashboard.classList.add("hidden");$("#session-tools").classList.remove("hidden");$("#signed-in-as").textContent=session.user.email||"Signed in";
+      }
+    }
+    async function loadProducts(){
+      listMessage.textContent="";$("#product-list").innerHTML='<div class="empty">Loading products…</div>';
+      const {data,error}=await client.from("products").select("*").order("created_at",{ascending:false});
+      if(error){products=[];renderList();showMessage(listMessage,error.message,"error");return;}
+      products=data||[];renderList();
+    }
+    $("#login-form").addEventListener("submit",async event=>{
+      event.preventDefault();const button=$("#login-button");button.disabled=true;showMessage(loginMessage,"Signing in…");
+      try{const {data,error}=await client.auth.signInWithPassword({email:$("#email").value.trim(),password:$("#password").value});if(error)throw error;await showSession(data.session);}
+      catch(error){showMessage(loginMessage,error.message||"Sign-in failed.","error");}
+      finally{button.disabled=false;}
+    });
+    $("#logout").addEventListener("click",async()=>{await client.auth.signOut();products=[];resetForm();showSession(null)});
+    function splitList(value){return value.split(",").map(item=>item.trim()).filter(Boolean)}
+    $("#product-form").addEventListener("submit",async event=>{
+      event.preventDefault();const button=$("#save-product");button.disabled=true;showMessage(formMessage,"Saving product…");
+      const image=$("#product-image").value.trim();
+      const oldPrice=$("#product-old-price").value;
+      const payload={name:$("#product-name").value.trim(),category:$("#product-category").value,price:Number($("#product-price").value),original_price:oldPrice?Number(oldPrice):null,images:image?[image]:[],description:$("#product-description").value.trim(),sizes:splitList($("#product-sizes").value),variants:splitList($("#product-variants").value),available:$("#product-available").checked,featured:$("#product-featured").checked};
+      try{
+        const id=$("#product-id").value;
+        const result=id?await client.from("products").update(payload).eq("id",id):await client.from("products").insert(payload);
+        if(result.error)throw result.error;
+        resetForm();showMessage(formMessage,id?"Product updated.":"Product added.","success");await loadProducts();
+      }catch(error){showMessage(formMessage,error.message||"Could not save the product.","error");}
+      finally{button.disabled=false;}
+    });
+    $("#cancel-edit").addEventListener("click",resetForm);
+    $("#product-list").addEventListener("click",async event=>{
+      const edit=event.target.closest("[data-edit]"),remove=event.target.closest("[data-delete]");
+      if(edit){
+        const product=products.find(item=>item.id===edit.dataset.edit);if(!product)return;
+        $("#product-id").value=product.id;$("#product-name").value=product.name;$("#product-category").value=product.category;$("#product-price").value=product.price;$("#product-old-price").value=product.original_price??"";$("#product-image").value=product.images?.[0]||"";$("#product-description").value=product.description||"";$("#product-sizes").value=(product.sizes||[]).join(", ");$("#product-variants").value=(product.variants||[]).join(", ");$("#product-available").checked=product.available;$("#product-featured").checked=product.featured;$("#form-title").textContent="Edit product";$("#save-product").textContent="Save changes";$("#cancel-edit").classList.remove("hidden");showMessage(formMessage,"");window.scrollTo({top:0,behavior:"smooth"});
+      }
+      if(remove){
+        const product=products.find(item=>item.id===remove.dataset.delete);if(!product||!window.confirm(`Delete “${product.name}”?`))return;
+        remove.disabled=true;showMessage(listMessage,"Deleting product…");
+        const {error}=await client.from("products").delete().eq("id",product.id);
+        if(error){showMessage(listMessage,error.message,"error");remove.disabled=false;return;}
+        showMessage(listMessage,"Product deleted.","success");await loadProducts();
+      }
+    });
+    (async()=>{
+      if(!configured){setupNote.classList.remove("hidden");loginPanel.classList.remove("hidden");$("#login-button").disabled=true;showMessage(loginMessage,"Add your project URL and publishable key to enable sign-in.","error");return;}
+      if(!client){loginPanel.classList.remove("hidden");$("#login-button").disabled=true;showMessage(loginMessage,"Could not load the Supabase library. Refresh this page while connected to the internet.","error");return;}
+      loginPanel.classList.remove("hidden");const {data,error}=await client.auth.getSession();
+      if(error){showMessage(loginMessage,error.message,"error");return;}
+      await showSession(data.session);
+    })();
+  </script>
+</body>
+</html>
