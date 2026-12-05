@@ -86,7 +86,20 @@ Deno.serve(async (request) => {
       .select("id,name,category,price,available,sizes,variants")
       .eq("id", productId)
       .maybeSingle();
-    if (productError || !product) return json({ error: "That product is no longer available." }, 404);
+    if (productError) {
+      console.error("Product lookup failed:", {
+        code: productError.code ?? null,
+        message: productError.message ?? null,
+        details: productError.details ?? null,
+        hint: productError.hint ?? null,
+        productId,
+      });
+      return json({ error: "Product lookup failed." }, 500);
+    }
+    if (!product) {
+      console.error("No product row matched the checkout request.", { productId });
+      return json({ error: "That product is no longer available." }, 404);
+    }
     if (!product.available) return json({ error: "That product is currently unavailable." }, 409);
 
     const options = [...(Array.isArray(product.sizes) ? product.sizes : []), ...(Array.isArray(product.variants) ? product.variants : [])];
