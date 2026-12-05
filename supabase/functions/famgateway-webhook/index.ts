@@ -97,7 +97,7 @@ Deno.serve(async (request) => {
   } catch {
     return json({ error: "Invalid JSON." }, 400);
   }
-
+if (event.is_test === true) return json({ received: true, test: true });
   const gatewayOrderId = typeof event.order_id === "string" ? event.order_id : "";
   const isSuccess = event.event === "payment.success" || event.status === "success";
   if (!isSuccess) return json({ received: true, ignored: true });
