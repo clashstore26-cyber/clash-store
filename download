@@ -1,0 +1,5 @@
+# Keep local environment files and payment credentials out of GitHub.
+.env
+.env.*
+!.env.example
+supabase/functions/.env

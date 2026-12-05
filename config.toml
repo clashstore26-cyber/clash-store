@@ -1,0 +1,7 @@
+project_id = "kyfplmrykzqsnjwltlwl"
+
+[functions.create-checkout]
+verify_jwt = false
+
+[functions.famgateway-webhook]
+verify_jwt = false
