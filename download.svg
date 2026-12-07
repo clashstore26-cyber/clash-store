@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Clash Store CS monogram">
+  <circle cx="256" cy="256" r="238" fill="#121313"/>
+  <circle cx="256" cy="256" r="228" fill="none" stroke="#b7a77f" stroke-width="3"/>
+  <circle cx="256" cy="256" r="207" fill="none" stroke="#b7a77f" stroke-opacity=".34" stroke-width="1.5"/>
+  <path d="M115 355h282" fill="none" stroke="#b7a77f" stroke-opacity=".72" stroke-width="2"/>
+  <text x="256" y="316" text-anchor="middle" fill="#f1eee7" font-family="Georgia, 'Times New Roman', serif" font-size="204" font-weight="400" letter-spacing="-23">CS</text>
+</svg>
