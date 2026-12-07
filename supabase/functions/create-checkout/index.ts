@@ -46,6 +46,7 @@ Deno.serve(async (request) => {
     const paymentMode = readText(body?.paymentMode, 8).toLowerCase() || "upi";
     const selectedOption = readText(body?.selectedOption, 120);
     const customerName = readText(body?.customerName, 100);
+    const customerEmail = readText(body?.customerEmail, 254).toLowerCase();
     const customerPhone = readText(body?.customerPhone, 20).replace(/\D/g, "");
     const addressLine1 = readText(body?.addressLine1, 180);
     const addressLine2 = readText(body?.addressLine2, 180);
@@ -57,6 +58,7 @@ Deno.serve(async (request) => {
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) return json({ error: "Choose a quantity from 1 to 10." }, 400);
     if (paymentMode !== "upi" && paymentMode !== "cod") return json({ error: "Choose a valid payment method." }, 400);
     if (customerName.length < 2) return json({ error: "Enter your name." }, 400);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(customerEmail)) return json({ error: "Enter a valid email address for your order update." }, 400);
     if (!/^[6-9]\d{9}$/.test(customerPhone)) return json({ error: "Enter a valid 10-digit mobile number." }, 400);
     if (addressLine1.length < 5 || city.length < 2 || state.length < 2 || !/^\d{6}$/.test(postalCode)) {
       return json({ error: "Check the delivery address, city, state, and 6-digit PIN code." }, 400);
@@ -156,6 +158,7 @@ Deno.serve(async (request) => {
       advance_amount: paymentMode === "cod" ? gatewayPayable : null,
       payable_amount: paymentMode === "cod" ? orderTotal : gatewayPayable,
       customer_name: customerName,
+      customer_email: customerEmail,
       customer_phone: customerPhone,
       address_line1: addressLine1,
       address_line2: addressLine2,
@@ -187,3 +190,5 @@ Deno.serve(async (request) => {
     return json({ error: "Checkout could not start. Please try again or contact the store." }, 500);
   }
 });
+
+Filter files
