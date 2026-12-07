@@ -3,3 +3,5 @@
 .env.*
 !.env.example
 supabase/functions/.env
+
+node_modules/

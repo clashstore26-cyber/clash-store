@@ -7,7 +7,7 @@ function getSupabaseSecretKey() {
       const keys = JSON.parse(keysText);
       if (keys.default) return keys.default as string;
     } catch {
-      // Fall back to the legacy key if available.
+      // Fall through to the legacy injected key when available.
     }
   }
   return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -132,8 +132,13 @@ async function sendStoreEmail(
     signal: AbortSignal.timeout(12000),
   });
 
-  if (!response.ok) {
-    console.error("Resend email request failed:", response.status);
+  const result = await response.json().catch(() => null);
+  if (!response.ok || !result?.id) {
+    console.error(
+      "Resend email request failed:",
+      response.status,
+      result?.message ?? "unknown error",
+    );
     throw new Error("Resend could not send the order email.");
   }
 }
@@ -165,11 +170,16 @@ Deno.serve(async (request) => {
     return json({ error: "Invalid JSON." }, 400);
   }
 
-  // FamGateway test events have no matching store order.
-  if (event.is_test === true) return json({ received: true, test: true });
+  // FamGateway's dashboard test event has no matching store order.
+  if (event.is_test === true) {
+    return json({ received: true, test: true });
+  }
 
-  const gatewayOrderId = typeof event.order_id === "string" ? event.order_id : "";
-  const isSuccess = event.event === "payment.success" || event.status === "success";
+  const gatewayOrderId = typeof event.order_id === "string"
+    ? event.order_id
+    : "";
+  const isSuccess =
+    event.event === "payment.success" || event.status === "success";
 
   if (!isSuccess) return json({ received: true, ignored: true });
   if (!gatewayOrderId) return json({ error: "Missing order ID." }, 400);
@@ -218,7 +228,7 @@ Deno.serve(async (request) => {
       received_amount: Number.isFinite(paidAmount) ? paidAmount : null,
     };
 
-    if (desiredStatus === "paid" && matchesAmount) {
+    if (desiredStatus === "paid") {
       updates.paid_at = new Date().toISOString();
     }
     if (desiredStatus === "cod_pending" && matchesAmount) {
@@ -286,7 +296,11 @@ Deno.serve(async (request) => {
       "Order email notification failed:",
       error instanceof Error ? error.message : "unknown error",
     );
-    return json({ received: true, status: order.status, email_sent: false });
+    return json({
+      received: true,
+      status: order.status,
+      email_sent: false,
+    });
   }
 
   return json({ received: true, status: order.status });
