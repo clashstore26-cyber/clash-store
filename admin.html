@@ -7,12 +7,25 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Store Admin — Clash Store</title>
   <link rel="icon" type="image/jpeg" href="assets/clash-store-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{color-scheme:dark;--bg:#101112;--panel:#191a1b;--line:#353738;--text:#f2f2f0;--muted:#a5a7a8;--silver:#d9dada;--green:#25d366;--red:#ff8c8c;--sans:Inter,Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}.wrap{width:min(1040px,calc(100% - 40px));margin:auto}header{height:68px;border-bottom:1px solid #292b2c;display:flex;align-items:center}.head{display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:700;letter-spacing:-.04em}.brand img{width:42px;height:42px;object-fit:cover;border:1px solid #555}.brand small{display:block;color:var(--muted);font-size:8px;letter-spacing:.16em;font-weight:500;margin-top:3px}.back{font-size:11px;color:#bbb}.back:hover{color:#fff}.page{padding:42px 0 70px}.kicker{font:9px ui-monospace,monospace;color:#9c9e9f;text-transform:uppercase;letter-spacing:.18em}.title-row{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:8px 0 23px}.title-row h1{font-size:34px;letter-spacing:-.065em;font-weight:570;margin:0}.muted{color:var(--muted);font-size:11px;line-height:1.7}.card{border:1px solid var(--line);background:var(--panel);padding:22px}.login-card{max-width:420px}.login-card h2{font-size:19px;letter-spacing:-.04em;margin:0 0 7px}.login-card>p{margin:0 0 21px}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:15px}.field label,.check-label{font-size:10px;color:#c5c6c6}.field input,.field select,.field textarea{width:100%;border:1px solid #444748;background:#111213;color:#f2f2f0;padding:11px 12px;font:12px var(--sans);outline:none;border-radius:0}.field input:focus,.field select:focus,.field textarea:focus{border-color:#c0c2c2}.field textarea{min-height:85px;resize:vertical;line-height:1.5}.hint{font-size:9px;color:#858889;line-height:1.5}.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:39px;padding:0 15px;border:1px solid var(--silver);background:var(--silver);color:#121314;font:650 10px var(--sans);cursor:pointer}.button:hover{background:#fff}.button:disabled{opacity:.5;cursor:wait}.button-quiet{background:transparent;color:var(--text);border-color:#505253}.button-danger{background:transparent;color:#ffaaaa;border-color:#794444}.message{min-height:18px;margin:10px 0 0;font-size:10px;color:#bfc1c1;line-height:1.5}.message.error{color:var(--red)}.message.success{color:#a7e7b9}.config-note{max-width:650px;border:1px solid #696146;background:#242117;padding:17px;margin-bottom:20px;font-size:11px;line-height:1.7;color:#ddd7c1}.config-note a{color:#f0e1ae;text-decoration:underline}.admin-grid{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:18px;align-items:start}.form-card h2,.list-card h2{font-size:16px;letter-spacing:-.035em;margin:0 0 17px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}.check-row{display:flex;gap:20px;flex-wrap:wrap;margin:5px 0 18px}.check-label{display:flex;align-items:center;gap:8px}.check-label input{accent-color:#d9dada}.form-actions{display:flex;gap:9px;flex-wrap:wrap}.list-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.count{font:9px ui-monospace,monospace;color:#a1a3a4}.product-list{display:flex;flex-direction:column;gap:8px}.product{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:11px;padding:10px;border:1px solid #303233;background:#141516}.thumb{width:48px;height:48px;object-fit:cover;background:#242627;border:1px solid #383a3b}.product-name{font-size:11px;font-weight:650;line-height:1.4}.product-sub{font-size:9px;color:#9b9d9e;margin-top:4px}.product-controls{display:flex;gap:6px}.small-button{background:transparent;border:1px solid #4a4c4d;padding:7px 9px;font:9px var(--sans);color:#ddd;cursor:pointer}.small-button:hover{border-color:#b8baba}.empty{border:1px dashed #444748;padding:25px 15px;text-align:center;color:#a1a3a4;font-size:10px;line-height:1.7}.signed-in{font-size:9px;color:#a6a8a9;margin-right:10px}.hidden{display:none!important}.safe-note{border-top:1px solid #303233;margin-top:20px;padding-top:14px;color:#929495;font-size:9px;line-height:1.6}
     @media(max-width:760px){.admin-grid{grid-template-columns:1fr}.title-row{align-items:start;flex-direction:column}.page{padding-top:31px}}
     @media(max-width:480px){.wrap{width:calc(100% - 28px)}.card{padding:17px}.title-row h1{font-size:30px}.product{grid-template-columns:42px 1fr}.thumb{width:42px;height:42px}.product-controls{grid-column:2;justify-content:flex-start}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.signed-in{display:none}}
     .orders-card{grid-column:1/-1}.orders-list{display:flex;flex-direction:column;gap:9px}.order-item{border:1px solid #303233;background:#141516;padding:13px}.order-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.order-name{font-size:11px;font-weight:650}.order-status{font:8px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;padding:5px 7px;border:1px solid #505253;color:#d3d4d4;white-space:nowrap}.order-status.paid{border-color:#477754;color:#a7e7b9}.order-status.review,.order-status.cod_pending{border-color:#8b7041;color:#f0d48f}.order-status.failed,.order-status.expired,.order-status.cancelled{border-color:#794444;color:#ffaaaa}.order-details{font-size:9px;color:#a5a7a8;line-height:1.7;margin-top:7px;overflow-wrap:anywhere}.order-details strong{color:#ddd;font-weight:600}.order-actions{display:flex;justify-content:flex-end;margin-top:9px}
+  </style>
+  <style>
+    :root{--sans:"DM Sans",Manrope,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--display:"Cormorant Garamond",Georgia,serif;--accent:#d6c6a2}
+    body{font-family:var(--sans);background:radial-gradient(ellipse at 50% -20%,#252525 0,transparent 43%),var(--bg)}
+    .brand img{width:54px;height:54px;object-fit:contain;border:0;mix-blend-mode:screen;filter:drop-shadow(0 2px 10px #fff2)}
+    .title-row h1,.form-card h2,.list-card h2,.login-card h2{font-family:var(--display);font-weight:600;letter-spacing:-.02em}
+    .title-row h1{font-size:42px}.form-card h2,.list-card h2,.login-card h2{font-size:25px}
+    .kicker{color:var(--accent)}.card{border-color:#3a3935;background:linear-gradient(145deg,#1b1c1c,#151617 78%)}
+    .button{letter-spacing:.06em;text-transform:uppercase}.category-card{grid-column:1}.category-list{display:flex;flex-direction:column;gap:7px;margin-top:14px}.category-entry{border:1px solid #343535;background:#141516;padding:10px 12px}.category-entry strong{display:block;font-size:11px}.category-entry span{display:block;color:#8f9292;font-size:9px;margin-top:4px}.category-entry .category-description{font-size:10px;line-height:1.5}
+    @media(max-width:760px){.category-card{grid-column:auto}.title-row h1{font-size:38px}}
   </style>
 </head>
 <body>
@@ -35,6 +48,7 @@
         <div class="field"><label for="product-variants">Other options (comma-separated)</label><input id="product-variants" placeholder="Black, Silver"></div>
       </div><div class="field"><span class="check-label">Payment methods customers can use</span><div class="check-row"><label class="check-label"><input id="product-upi" type="checkbox" checked> UPI</label><label class="check-label"><input id="product-cod" type="checkbox"> Cash on delivery</label></div></div><div id="cod-fee-field" class="field hidden"><label for="product-cod-fee">COD amount paid by UPI when ordering (₹ per order)</label><input id="product-cod-fee" type="number" min="1" step="1" value="100" placeholder="100"><span class="hint">This amount is added to the order total. The product price is due on delivery.</span></div><div class="check-row"><label class="check-label"><input id="product-available" type="checkbox" checked> Available</label><label class="check-label"><input id="product-featured" type="checkbox"> Featured</label></div><div class="form-actions"><button id="save-product" class="button" type="submit">Add product</button><button id="cancel-edit" class="button button-quiet hidden" type="button">Cancel edit</button></div><p id="form-message" class="message" role="status"></p></form></div>
       <div class="card list-card"><div class="list-top"><h2>Products</h2><span id="product-count" class="count">0 ITEMS</span></div><div id="product-list" class="product-list"><div class="empty">Loading products…</div></div><p id="list-message" class="message" role="status"></p></div>
+      <div class="card category-card"><div class="list-top"><h2>Categories</h2><span id="category-count" class="count">0 CATEGORIES</span></div><p class="muted">Create a category for the shop. It will appear in the product form and storefront automatically.</p><form id="category-form"><div class="field"><label for="category-name">Category name</label><input id="category-name" maxlength="60" required placeholder="e.g. Everyday Finds"></div><div class="field"><label for="category-description">Short description (optional)</label><input id="category-description" maxlength="120" placeholder="A little line shown on the shop page"></div><button id="add-category" class="button" type="submit">Create category</button><p id="category-message" class="message" role="status"></p></form><div id="category-list" class="category-list"><div class="empty">Loading categories…</div></div></div>
       <div class="card list-card orders-card"><div class="list-top"><h2>Orders</h2><div class="product-controls"><span id="orders-count" class="count">0 ORDERS</span><button id="toggle-inactive-orders" class="small-button" type="button">Show hidden</button><button id="refresh-orders" class="small-button" type="button">Refresh</button></div></div><p class="muted">Customer addresses are visible only to signed-in store admins. Unpaid, cancelled and expired checkouts are hidden by default; use Show hidden to review them. A late payment confirmation can still be matched.</p><div id="orders-list" class="orders-list"><div class="empty">Loading orders…</div></div><p id="orders-message" class="message" role="status"></p></div>
     </section>
   </main>
@@ -45,11 +59,24 @@
     const configured=Boolean(config.url&&config.publishableKey&&config.url.startsWith("https://")&&!config.publishableKey.includes("REPLACE_ME"));
     const client=configured&&window.supabase?.createClient?window.supabase.createClient(config.url,config.publishableKey):null;
     const $=selector=>document.querySelector(selector);
-    const loginPanel=$("#login-panel"),dashboard=$("#dashboard"),setupNote=$("#setup-note"),loginMessage=$("#login-message"),formMessage=$("#form-message"),listMessage=$("#list-message"),ordersMessage=$("#orders-message");
-    let products=[],orders=[],showInactiveOrders=false;
+    const loginPanel=$("#login-panel"),dashboard=$("#dashboard"),setupNote=$("#setup-note"),loginMessage=$("#login-message"),formMessage=$("#form-message"),listMessage=$("#list-message"),ordersMessage=$("#orders-message"),categoryMessage=$("#category-message");
+    const defaultCategories=[{slug:"watches",name:"Watches",description:"The finishing touch, every day."},{slug:"shoes",name:"Shoes",description:"Easy pairs for everyday plans."},{slug:"earbuds",name:"Wireless earbuds",description:"Good sound for wherever the day goes."}];
+    let products=[],orders=[],categories=[...defaultCategories],showInactiveOrders=false;
     const priceFormat=new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0});
     function escapeHtml(value=""){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
     function showMessage(element,text,type=""){element.textContent=text;element.className=`message ${type}`}
+    function renderCategories(){
+      const select=$("#product-category"),selected=select.value;
+      select.innerHTML=categories.map(category=>`<option value="${escapeHtml(category.slug)}">${escapeHtml(category.name)}</option>`).join("");
+      if(categories.some(category=>category.slug===selected))select.value=selected;
+      $("#category-count").textContent=`${categories.length} ${categories.length===1?"CATEGORY":"CATEGORIES"}`;
+      $("#category-list").innerHTML=categories.length?categories.map(category=>`<div class="category-entry"><strong>${escapeHtml(category.name)}</strong><span>${escapeHtml(category.slug)}</span>${category.description?`<span class="category-description">${escapeHtml(category.description)}</span>`:""}</div>`).join(""):'<div class="empty">No categories yet.</div>';
+    }
+    async function loadCategories(){
+      const {data,error}=await client.from("categories").select("slug,name,description,sort_order").order("sort_order",{ascending:true}).order("name",{ascending:true});
+      if(error){categories=[...defaultCategories];renderCategories();showMessage(categoryMessage,"Run the updated supabase-setup.sql in Supabase SQL Editor to enable custom categories.","error");return false;}
+      categories=data||[];renderCategories();showMessage(categoryMessage,"");return true;
+    }
     function updateCodFeeVisibility(){const enabled=$("#product-cod").checked;$("#cod-fee-field").classList.toggle("hidden",!enabled);$("#product-cod-fee").disabled=!enabled}
     function resetForm(){
       $("#product-form").reset();$("#product-id").value="";$("#product-available").checked=true;$("#product-upi").checked=true;$("#product-cod").checked=false;
@@ -77,6 +104,7 @@
       try{
         await checkAdmin(session.user);
         loginPanel.classList.add("hidden");dashboard.classList.remove("hidden");$("#session-tools").classList.remove("hidden");$("#signed-in-as").textContent=session.user.email||"Signed in";
+        await loadCategories();
         await loadProducts();
         await loadOrders();
       }catch(error){
@@ -139,6 +167,19 @@
     });
     $("#logout").addEventListener("click",async()=>{await client.auth.signOut();products=[];resetForm();showSession(null)});
     function splitList(value){return value.split(",").map(item=>item.trim()).filter(Boolean)}
+    $("#category-form").addEventListener("submit",async event=>{
+      event.preventDefault();const button=$("#add-category"),name=$("#category-name").value.trim(),description=$("#category-description").value.trim();
+      const slug=name.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+      if(!slug){showMessage(categoryMessage,"Use a category name with at least one letter or number.","error");return;}
+      if(categories.some(category=>category.slug===slug)){showMessage(categoryMessage,"That category already exists.","error");return;}
+      button.disabled=true;showMessage(categoryMessage,"Creating category…");
+      try{
+        const {error}=await client.from("categories").insert({slug,name,description,sort_order:100});
+        if(error)throw error;
+        $("#category-form").reset();await loadCategories();showMessage(categoryMessage,"Category created. It is now available in the product form and storefront.","success");
+      }catch(error){showMessage(categoryMessage,error.message||"Could not create the category. Run the updated setup SQL if the categories table is missing.","error");}
+      finally{button.disabled=false;}
+    });
     $("#product-cod").addEventListener("change",updateCodFeeVisibility);
     $("#product-form").addEventListener("submit",async event=>{
       event.preventDefault();const button=$("#save-product");button.disabled=true;showMessage(formMessage,"Saving product…");
@@ -196,3 +237,5 @@
   </script>
 </body>
 </html>
+
+Filter files
